@@ -1,0 +1,270 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Smart To-Do</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <div>
+                    <h1>TaskFlow</h1>
+                    <span>Smart productivity</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-filter="all">
+                    <span>▦</span>
+                    <span>All Tasks</span>
+                    <strong id="allCount">0</strong>
+                </button>
+
+                <button class="nav-item" data-filter="active">
+                    <span>◷</span>
+                    <span>In Progress</span>
+                    <strong id="activeCount">0</strong>
+                </button>
+
+                <button class="nav-item" data-filter="completed">
+                    <span>✓</span>
+                    <span>Completed</span>
+                    <strong id="completedCount">0</strong>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="mini-card">
+                    <span class="mini-icon">⚡</span>
+                    <div>
+                        <b>Stay focused</b>
+                        <small>One task at a time.</small>
+                    </div>
+                </div>
+
+                <button id="themeBtn" class="theme-btn">
+                    <span>☾</span>
+                    <span>Toggle Theme</span>
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main -->
+        <main class="main">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <p class="greeting">Good day 👋</p>
+                    <h2>Let's get things done.</h2>
+                    <p id="dateText"></p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="avatar">P</div>
+                </div>
+
+            </header>
+
+
+            <!-- Stats -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon purple">▦</span>
+                    </div>
+                    <strong id="totalTasks">0</strong>
+                    <small>Tasks created</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <strong id="doneTasks">0</strong>
+                    <small>Tasks finished</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Remaining</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <strong id="remainingTasks">0</strong>
+                    <small>Tasks left</small>
+                </div>
+
+                <div class="stat-card progress-card">
+                    <div class="stat-top">
+                        <span>Progress</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar"></div>
+                    </div>
+
+                    <small>Overall completion</small>
+                </div>
+
+            </section>
+
+
+            <!-- Add Task -->
+            <section class="task-creator">
+
+                <div class="creator-title">
+                    <span class="plus-icon">+</span>
+                    <div>
+                        <h3>Create a new task</h3>
+                        <p>Turn your plans into action.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="input-row">
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What needs to be done?"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button type="submit" class="add-btn">
+                            Add Task
+                        </button>
+
+                    </div>
+
+                    <div class="options-row">
+
+                        <select id="categoryInput">
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Work">Work</option>
+                            <option value="Project">Project</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <select id="priorityInput">
+                            <option value="Low">🟢 Low Priority</option>
+                            <option value="Medium" selected>🟡 Medium Priority</option>
+                            <option value="High">🔴 High Priority</option>
+                        </select>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Task Header -->
+            <section class="tasks-section">
+
+                <div class="tasks-header">
+
+                    <div>
+                        <h3 id="sectionTitle">All Tasks</h3>
+                        <p id="taskSummary">0 tasks</p>
+                    </div>
+
+                    <div class="task-tools">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search tasks..."
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tasks -->
+                <div id="taskList" class="task-list"></div>
+
+
+                <!-- Empty state -->
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon">✓</div>
+
+                    <h3>No tasks here</h3>
+
+                    <p>
+                        Your task list is clear.
+                        Add something productive!
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+
+        <div class="modal-box">
+
+            <button id="closeModal" class="close-modal">×</button>
+
+            <h3>Edit Task</h3>
+            <p>Update your task details.</p>
+
+            <input type="text" id="editInput">
+
+            <div class="modal-actions">
+                <button id="cancelEdit" class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button id="saveEdit" class="save-btn">
+                    Save Changes
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
